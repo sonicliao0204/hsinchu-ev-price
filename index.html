@@ -25,6 +25,14 @@ th{font-size:13px;color:var(--ink2);font-weight:600;white-space:nowrap}td.p{whit
 .t{position:relative;height:10px;background:var(--track);border-radius:5px;margin-top:8px;min-width:170px}.t i{position:absolute;height:10px;border-radius:5px;background:var(--bar);min-width:10px;transform:translateX(0)}
 .t b{position:absolute;width:2px;top:-4px;height:18px;background:var(--me)}
 details summary{cursor:pointer;font-weight:600}.tag{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--ink2);white-space:nowrap}
+.card a{color:var(--bar)}#t3{display:grid;gap:8px;margin-top:12px}
+.rr{display:grid;grid-template-columns:84px minmax(0,1fr) 84px minmax(0,250px);gap:6px 18px;align-items:center;text-align:left;width:100%;padding:12px 16px;border-radius:8px;cursor:pointer;font-variant-numeric:tabular-nums}
+.rr:hover{border-color:var(--bar)}.rr[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--bar);box-shadow:inset 0 0 0 1px var(--bar)}
+.rr b{font-size:22px;line-height:1.2}.rr small{font-size:13px;color:var(--ink2);font-weight:400}.rr>span{min-width:0}.rr .now{display:block;color:var(--bar);font-weight:600}
+.sb{display:block;position:relative;height:14px;margin-top:6px}.sb i{position:absolute;left:0;top:0;height:14px;border-radius:0 4px 4px 0;min-width:3px;background:color-mix(in srgb,var(--mute) 35%,transparent)}.sb i+i{background:var(--bar)}
+.pl{display:inline-block;border-radius:16px;padding:2px 12px;font-size:17px;font-weight:700;justify-self:start;white-space:nowrap;border:1px solid #8886}.rr .w{display:block;overflow-wrap:anywhere}
+.k3{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 5px 0 0;vertical-align:-1px}
+@media(max-width:700px){.rr{grid-template-columns:74px minmax(0,1fr) auto;padding:10px 12px;gap:6px 10px}.pl{font-size:15px;padding:2px 9px}.rr .lw{grid-column:2/-1}}
 </style></head><body><main>
 <h1>新竹市充電站半徑比價</h1>
 <p class="s">選一個新竹市的站點，比較周圍各業者的每度電價。非夏月價，擷取日 2026-12-10，實際以業者 App 與現場為準。</p>
@@ -39,7 +47,7 @@ details summary{cursor:pointer;font-weight:600}.tag{font-size:12px;border:1px so
 <div class="card"><h2 id="h"></h2><p class="s" id="mine"></p>
 <div class="x"><table><thead><tr><th>業者</th><th>元／度</th><th id="ax"></th><th>站數</th><th>最近的站</th><th>來源</th></tr></thead><tbody id="tb"></tbody></table></div>
 <p class="s">長條是該業者範圍內各站的最低到最高價；只有一個價格時顯示為圓點。橘線是中心站的價格（同站有多種價格時取最低）。遠傳 DC 依功率分列，同一站可能計入兩列。</p></div>
-<div class="card"><h2>各半徑比一比</h2><p class="s" id="cap3"></p><div class="x"><table><thead><tr><th>半徑</th><th>站點數</th><th>有每度價的站</th><th>有價的業者</th><th>最低價</th><th>最低價的站</th></tr></thead><tbody id="t3"></tbody></table></div></div>
+<div class="card"><h2>各半徑比一比</h2><p class="s" id="cap3"></p><p class="s"><i class="k3" style="background:var(--bar)"></i>有每度價的站　<i class="k3" style="background:color-mix(in srgb,var(--mute) 35%,transparent)"></i>範圍內所有站點</p><div id="t3"></div></div>
 <div class="card"><details><summary>範圍內有價格的站點明細</summary><div class="x"><table><thead><tr><th>站點</th><th>業者</th><th>距離</th><th>平日 10 時</th><th>平日 18 時</th><th>週日 10 時</th><th>說明</th></tr></thead><tbody id="dt"></tbody></table></div></details></div>
 <div class="card"><details><summary id="us"></summary><p class="s">按分鐘或小時計費、未公布費率，或政府平台資料過舊的站，沒辦法換算每度價，所以不列入比價。</p><div class="x"><table><thead><tr><th>站點</th><th>業者</th><th>距離</th><th>原因</th></tr></thead><tbody id="ut"></tbody></table></div></details></div>
 <div class="card s"><h2>來源與限制</h2>
@@ -91,8 +99,14 @@ $('h').textContent=`半徑 ${S.r} 公里內的${kn}價格，${W[S.w]}`;const mp=
 $('mine').textContent=`中心：${me.n}。`+(mp?`本站${kn} ${me.g&&S.k==='dc'?gt(me):f(...mp)} 元／度。`:`本站沒有可比的${kn}每度價。`);
 mapgo(me,A);$('ax').textContent=`0 到 ${mx} 元`;
 $('tb').innerHTML=M.map(o=>`<tr><td>${E(o.c)}</td><td class="p">${f(o.a,o.b)}</td><td><div class="t" title="${E(o.c)}：${f(o.a,o.b)} 元／度"><i style="left:calc(${o.a/mx*100}% - 5px);width:calc(${(o.b-o.a)/mx*100}% + 10px)"></i>${mp?`<b style="left:${mp[0]/mx*100}%"></b>`:''}</div></td><td>${o.n}</td><td>${E(o.q.n)}<br><span class="s">${di(o.q)}</span></td><td>${[...o.lv].sort().map(x=>`<span class="tag">${LV[x]}</span>`).join(' ')}</td></tr>`).join('')||'<tr><td colspan="6">這個範圍內沒有可比的價格。</td></tr>';
-$('cap3').textContent=`${kn.trim()}，${W[S.w]}`;
-$('t3').innerHTML=[.5,1,3,5,10].map(r=>{const q=A.filter(s=>s.d<=r),z=cmp(q),lo=z.length?z[0].a:null;return`<tr><td>${r} km</td><td>${q.length}</td><td>${q.filter(s=>s.t[S.k]).length}</td><td>${new Set(z.map(o=>o.z)).size}</td><td class="p">${lo??'—'}</td><td>${q.filter(s=>s.t[S.k]&&s.t[S.k][S.w][0]===lo).slice(0,3).map(s=>`${E(s.n)} <span class="tag">${LV[s.lv]}</span>${s.n.includes('靜思')?' 30kW 太陽能，可能餘電不足':''}`).join('<br>')+(q.filter(s=>s.t[S.k]&&s.t[S.k][S.w][0]===lo).length>3?'<br>等站':'')||'—'}</td></tr>`}).join('');
+$('cap3').textContent=`${kn.trim()}，${W[S.w]}。點一列可切換到該半徑，最低價的顏色與地圖相同。`;
+const TX=Math.max(1,A.filter(s=>s.d<=10).length);
+$('t3').innerHTML=[.5,1,3,5,10].map(r=>{const q=A.filter(s=>s.d<=r),v=q.filter(s=>s.t[S.k]),z=cmp(q),lo=z.length?z[0].a:null,ls=v.filter(s=>s.t[S.k][S.w][0]===lo),x=ls[0],df=mp&&x?+(mp[0]-lo).toFixed(1):0;
+return`<button class="rr" type="button" data-r="${r}" aria-pressed="${r===S.r}"><span><b>${r}</b> <small>km</small>${r===S.r?'<small class="now">目前範圍</small>':''}</span>
+<span class="br"><small>${v.length}／${q.length} 站有價，${new Set(z.map(o=>o.z)).size} 家</small><span class="sb"><i style="width:${q.length/TX*100}%"></i>${v.length?`<i style="width:${v.length/TX*100}%"></i>`:''}</span></span>
+${x?`<span class="pl b${lo<=7?0:lo<=9?1:lo<=12?2:3}">${lo} 元</span>`:'<span></span>'}
+<span class="lw">${x?`<small>每度最低價${df>0?`，比中心站低 ${df} 元`:ls.some(s=>s.i===S.st)?'，中心站就是最低':''}</small><small class="w">${E(x.n.replace('新竹市_',''))}${ls.length>1?` 等 ${ls.length} 站`:''}（${LV[x.lv]}）${x.n.includes('靜思')?'，30kW 太陽能，可能餘電不足':''}</small>`:'<small>沒有可比的價格</small>'}</span></button>`}).join('');
+for(const b of $('t3').children)b.onclick=()=>{const y=b.getBoundingClientRect().top;S.r=+b.dataset.r;go();const n=$('t3').querySelector(`[data-r="${b.dataset.r}"]`);scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})};
 $('dt').innerHTML=L.filter(s=>s.t[S.k]).map(s=>`<tr><td>${E(s.n)}</td><td>${E(s.c)}</td><td>${di(s)}</td>${s.g&&S.k==='dc'?`<td class="p">${gt(s).replaceAll('、','<br>')}</td>`.repeat(3):s.t[S.k].map(p=>`<td class="p">${f(...p)}</td>`).join('')}<td class="s">${LV[s.lv]}。${E(s.note)}</td></tr>`).join('');
 const U=L.filter(s=>!Object.keys(s.t).length);$('us').textContent=`沒有列入比價的站點（${U.length} 站）`;
 $('ut').innerHTML=U.map(s=>`<tr><td>${E(s.n)}</td><td>${E(s.c)}</td><td>${di(s)}</td><td class="s">${E(s.note)}</td></tr>`).join('')}
